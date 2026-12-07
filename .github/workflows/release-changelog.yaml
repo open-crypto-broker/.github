@@ -19,7 +19,6 @@ jobs:
     permissions:
       contents: write # for pushing updated changelog and tag to repo
     runs-on: ubuntu-latest
-    environment: DEPLOYMENT
 
     steps:
       - name: Create GitHub app token
