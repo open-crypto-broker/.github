@@ -116,7 +116,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: open-crypto-broker/.github
-          ref: main
+          ref: ee56af26fef6aca66b4bed49b5e6dfa13310f671 # v0.1.0
           path: .grant-check-action
           sparse-checkout: actions/grant-check
           persist-credentials: false
