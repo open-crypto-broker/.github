@@ -72,7 +72,7 @@ jobs:
 
       - name: Build docker image and push
         id: build
-        uses: open-crypto-broker/.github/actions/publish-ghcr@main # nolint # zizmor: ignore[unpinned-uses]
+        uses: open-crypto-broker/.github/actions/publish-ghcr@ee56af26fef6aca66b4bed49b5e6dfa13310f671 # v0.1.0
         with:
           is_rc: ${{ inputs.is_rc }}
           registry: ghcr.io/open-crypto-broker
