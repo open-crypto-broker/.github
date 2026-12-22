@@ -1,4 +1,4 @@
-name: NPM Version Bump
+name: Bump NPM Version
 description: 'Bumps version with npm and pushes to github'
 
 inputs:

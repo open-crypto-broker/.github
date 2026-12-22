@@ -1,4 +1,4 @@
-name: 'Build and Release Binaries'
+name: Reusable Release Build Binary
 
 on:
   workflow_call:

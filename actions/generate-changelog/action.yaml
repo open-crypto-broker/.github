@@ -1,4 +1,4 @@
-name: 'Git-Cliff'
+name: Generate Changelog
 description: 'Run git-cliff with shared configuration and input from repo'
 
 inputs:

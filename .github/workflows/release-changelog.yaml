@@ -1,4 +1,4 @@
-name: Create-Release-Changelog
+name: Release Changelog
 
 on:
   workflow_dispatch:
@@ -37,8 +37,8 @@ jobs:
           token: ${{ steps.app-token.outputs.token }}
           persist-credentials: false
 
-      - name: Use git-cliff for changelog generation, create git tag, push to repo
-        uses: ./actions/git-cliff
+      - name: Generate changelog, create git tag, push to repo
+        uses: ./actions/generate-changelog
         with:
           ref_name: ${{ github.ref_name }}
           version: ${{ github.event.inputs.version }}

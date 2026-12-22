@@ -1,4 +1,4 @@
-name: 'Release Metadata'
+name: Release Metadata
 description: 'Computes release metadata from the current git tag'
 
 inputs:

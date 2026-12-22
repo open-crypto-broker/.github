@@ -1,4 +1,4 @@
-name: Reusable Version Sync Check
+name: Reusable Lint Version Sync
 
 on:
   workflow_call:

@@ -1,4 +1,4 @@
-name: "Grant License Check"
+name: Check Licenses
 description: "Run Anchore Grant license compliance check with shared policy"
 
 inputs:

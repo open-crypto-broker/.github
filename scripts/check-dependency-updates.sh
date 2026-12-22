@@ -95,27 +95,27 @@ check_tool() {
 # =============================================
 
 # --- markdownlint-cli2 (npm) ---
-PINNED=$(extract_pinned "markdownlint-cli2" 'markdownlint-cli2@\K[0-9.]+' actions/markdownlint/action.yaml)
+PINNED=$(extract_pinned "markdownlint-cli2" 'markdownlint-cli2@\K[0-9.]+' actions/lint-markdown/action.yaml)
 LATEST=$(npm view markdownlint-cli2 version 2>/dev/null || true)
 check_tool "markdownlint-cli2" "$PINNED" "$LATEST" "[npm](https://www.npmjs.com/package/markdownlint-cli2)"
 
 # --- git-cliff (GitHub releases) ---
-PINNED=$(extract_pinned "git-cliff" 'VERSION="\K[0-9.]+' actions/git-cliff/action.yaml)
+PINNED=$(extract_pinned "git-cliff" 'VERSION="\K[0-9.]+' actions/generate-changelog/action.yaml)
 LATEST=$(gh release view --repo orhun/git-cliff --json tagName -q .tagName | sed 's/^v//')
 check_tool "git-cliff" "$PINNED" "$LATEST" "[GitHub](https://github.com/orhun/git-cliff/releases)"
 
 # --- actionlint (GitHub releases) ---
-PINNED=$(extract_pinned "actionlint" 'download-actionlint\.bash\) \K[0-9.]+' .github/workflows/workflow-lint.yaml)
+PINNED=$(extract_pinned "actionlint" 'download-actionlint\.bash\) \K[0-9.]+' .github/workflows/lint-workflow.yaml)
 LATEST=$(gh release view --repo rhysd/actionlint --json tagName -q .tagName | sed 's/^v//')
 check_tool "actionlint" "$PINNED" "$LATEST" "[GitHub](https://github.com/rhysd/actionlint/releases)"
 
 # --- zizmor (PyPI) ---
-PINNED=$(extract_pinned "zizmor" 'zizmor==\K[0-9.]+' .github/workflows/workflow-lint.yaml)
+PINNED=$(extract_pinned "zizmor" 'zizmor==\K[0-9.]+' .github/workflows/lint-workflow.yaml)
 LATEST=$(curl -s https://pypi.org/pypi/zizmor/json | jq -r .info.version)
 check_tool "zizmor" "$PINNED" "$LATEST" "[PyPI](https://pypi.org/project/zizmor/)"
 
 # --- grant (GitHub releases) ---
-PINNED=$(extract_pinned "grant" 'VERSION="\K[0-9.]+' actions/grant-check/action.yaml)
+PINNED=$(extract_pinned "grant" 'VERSION="\K[0-9.]+' actions/check-licenses/action.yaml)
 LATEST=$(gh release view --repo anchore/grant --json tagName -q .tagName | sed 's/^v//')
 check_tool "grant" "$PINNED" "$LATEST" "[GitHub](https://github.com/anchore/grant/releases)"
 
@@ -134,7 +134,7 @@ if [ "$HAS_UPDATES" = "true" ]; then
     echo -e "$UPDATES"
     echo "Review the changelogs and update the pinned versions if appropriate."
     echo ""
-    echo "_Automatically created by the [Dependency Version Check](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/workflows/dependency-version-check.yaml) workflow._"
+    echo "_Automatically created by the [Lint Dependency Versions](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/workflows/lint-dependency-versions.yaml) workflow._"
   } > "$ISSUE_BODY_FILE"
 
   echo ""

@@ -1,4 +1,4 @@
-name: Dependency Version Check
+name: Lint Dependency Versions
 
 on:
   schedule:
@@ -8,7 +8,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: dependency-version-check-${{ github.repository }}
+  group: lint-dependency-versions-${{ github.repository }}
   cancel-in-progress: false
 
 jobs:

@@ -1,4 +1,4 @@
-name: 'Publish-GHCR'
+name: Publish Image
 description: 'Builds and pushes a Docker image to GHCR with automated metadata'
 
 inputs:
