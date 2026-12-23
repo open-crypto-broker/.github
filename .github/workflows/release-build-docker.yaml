@@ -1,4 +1,4 @@
-name: Reusable Release Docker and Security
+name: Reusable Release Build Docker
 
 on:
   workflow_call:

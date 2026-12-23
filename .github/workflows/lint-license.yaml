@@ -1,4 +1,4 @@
-name: Reusable License Compliance Check
+name: Reusable Lint License
 
 on:
   workflow_call:

@@ -1,4 +1,4 @@
-name: 'Markdownlint'
+name: Lint Markdown
 description: 'Run Markdown linter with shared configuration'
 
 runs:
