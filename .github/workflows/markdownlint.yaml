@@ -24,4 +24,4 @@ jobs:
           persist-credentials: false
 
       - name: Run Markdownlint
-        uses: open-crypto-broker/.github/actions/markdownlint@ee56af26fef6aca66b4bed49b5e6dfa13310f671 # v0.1.0
+        uses: open-crypto-broker/.github/actions/markdownlint@b2d870e7a243689e52377538021d6856d17647ae # v0.2.0
